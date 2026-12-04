@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      width: 320px;
+      padding: 12px;
+      margin: 0;
+      color: #111;
+      background: #fff;
+    }
+    h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+    .box {
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 10px;
+      background: #fafafa;
+      font-size: 12px;
+    }
+    .email-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+    }
+    #context {
+      max-height: 90px;
+      overflow-y: auto;
+      white-space: pre-line;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h3>Page Lead & Context</h3>
+  <div class="box" id="emails">Scanning...</div>
+  <div class="box" id="context">Reading page context...</div>
+  <script src="popup.js"></script>
+</body>
+</html>
