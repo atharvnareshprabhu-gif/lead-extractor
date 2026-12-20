@@ -1,1 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelancer &amp; Creator Rate Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>Rate Calculator</h1>
+      <p>Estimate fair project rates for freelancers and creators.</p>
+    </header>
+
+    <section class="card calculator-card" aria-labelledby="calc-heading">
+      <div class="card-top">
+        <h2 id="calc-heading">Project Details</h2>
+        <div class="currency-toggle" role="group" aria-label="Currency selection">
+          <button
+            type="button"
+            class="toggle-btn active"
+            data-currency="INR"
+            aria-pressed="true"
+          >
+            INR (₹)
+          </button>
+          <button
+            type="button"
+            class="toggle-btn"
+            data-currency="USD"
+            aria-pressed="false"
+          >
+            USD ($)
+          </button>
+        </div>
+      </div>
+
+      <form id="rateForm" novalidate>
+        <div class="form-group">
+          <label for="roleSelect">Role / Niche</label>
+          <select id="roleSelect" name="role">
+            <option value="video_editor">Video Editor</option>
+            <option value="web_developer">Web Developer</option>
+            <option value="graphic_designer">Graphic Designer</option>
+            <option value="content_writer">Content Writer</option>
+            <option value="creator">YouTube/Instagram Creator</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="experienceSelect">Experience Level</label>
+          <select id="experienceSelect" name="experience">
+            <option value="1">Beginner (1× multiplier)</option>
+            <option value="1.5" selected>Intermediate (1.5× multiplier)</option>
+            <option value="2.5">Expert (2.5× multiplier)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label id="unitsLabel" for="unitsInput">Project Hours</label>
+          <input
+            type="number"
+            id="unitsInput"
+            name="units"
+            min="1"
+            step="any"
+            placeholder="e.g., 10"
+            inputmode="decimal"
+          />
+          <small id="unitsHint" class="input-hint">
+            Enter total estimated hours for this project.
+          </small>
+          <p id="errorMessage" class="error-message" role="alert" hidden></p>
+        </div>
+
+        <button type="submit" id="calculateBtn" class="primary-btn">
+          Calculate Rate
+        </button>
+      </form>
+    </section>
+
+    <section
+      id="resultCard"
+      class="card result-card"
+      aria-live="polite"
+      hidden
+    >
+      <div class="result-header">
+        <h2>Suggested Rate Breakdown</h2>
+        <span id="resultBadge" class="badge">Intermediate</span>
+      </div>
+
+      <div class="result-primary">
+        <span class="result-label">Recommended Project Rate</span>
+        <strong id="projectRateOutput" class="result-value-main">₹0</strong>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-item">
+          <span id="unitRateLabel" class="result-label">Hourly Rate</span>
+          <strong id="hourlyRateOutput" class="result-value">₹0</strong>
+        </div>
+        <div class="result-item rush">
+          <span class="result-label">Rush Delivery Rate (+25%)</span>
+          <strong id="rushRateOutput" class="result-value">₹0</strong>
+        </div>
+      </div>
+
+      <p id="calculationNote" class="result-note"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
 
